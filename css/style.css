@@ -242,6 +242,27 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; line-height: 1.3
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--signal); font-weight: 600; }
 .policy[hidden] { display: none; }
 
+/* ---------- panic codes (pages built by tools/build_site.py) ---------- */
+.code-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.doc .code-links { display: flex; padding: 0; gap: 10px; }
+.code-links a { text-decoration: none; }
+.code-links code { display: inline-block; padding: 5px 11px; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); }
+.code-links a:hover code { border-color: var(--signal); color: var(--signal); }
+.code-all { display: inline-block; margin-top: 18px; color: var(--signal); }
+.code-nav { margin-left: auto; display: flex; gap: 20px; font-size: 0.94rem; color: var(--ink-2); }
+.code-nav a { text-decoration: none; }
+.code-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.table-scroll { overflow-x: auto; margin: 12px 0; }
+.code-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.code-table th, .code-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); }
+.code-table th { font-weight: 600; border-bottom-color: var(--ink); }
+.code-table td { color: var(--ink-2); }
+.code-note { margin-top: 36px; font-size: 0.93rem; }
+.code-cta { margin-top: 36px; padding: 24px; background: var(--paper-2); border-radius: 14px; }
+.doc .code-cta h2 { margin-top: 0; }
+.doc .store-link { display: inline-block; margin-top: 16px; background: #000; color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 11px 18px; }
+.doc .store-link:hover { background: #1c1c1e; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .hero-grid, .split { grid-template-columns: 1fr; gap: 28px; }

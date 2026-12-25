@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mã panic 0x1000 trên iPhone: linh kiện cần kiểm tra | SoiPanic</title>
+  <meta name="description" content="SMC sensor array 0x1000 chỉ linh kiện khác nhau theo từng dòng iPhone. Bảng tra theo model, độ tin cậy và các bước kiểm tra an toàn.">
+  <meta name="apple-itunes-app" content="app-id=6824146332">
+  <link rel="canonical" href="https://app-works-247.github.io/soipanic/ma-loi/0x1000.html">
+  <link rel="alternate" hreflang="vi" href="https://app-works-247.github.io/soipanic/ma-loi/0x1000.html">
+  <link rel="alternate" hreflang="en" href="https://app-works-247.github.io/soipanic/codes/0x1000.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://app-works-247.github.io/soipanic/ma-loi/0x1000.html">
+  <meta property="og:title" content="Mã panic 0x1000 trên iPhone: linh kiện cần kiểm tra">
+  <meta property="og:description" content="SMC sensor array 0x1000 chỉ linh kiện khác nhau theo từng dòng iPhone. Bảng tra theo model, độ tin cậy và các bước kiểm tra an toàn.">
+  <meta property="og:image" content="https://app-works-247.github.io/soipanic/assets/app_icon.png">
+  <meta name="theme-color" content="#EEF1F1">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/web/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand">
+        <img src="../assets/web/icon-128.png" alt="" width="32" height="32">
+        <span>SoiPanic</span>
+      </a>
+      <nav class="code-nav">
+        <a href="./">Tra mã panic</a>
+        <a href="../codes/0x1000.html" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <h1>Mã panic 0x1000 trên iPhone: linh kiện cần kiểm tra</h1>
+<p><code>0x1000</code> là giá trị trong dòng <code>S.sensor array</code> của lỗi SMC PANIC. Cùng một mã có thể chỉ linh kiện khác nhau trên từng dòng máy, nên hãy xác định đúng model trước khi thay đồ.</p><h2>0x1000 theo từng dòng máy</h2><div class="table-scroll"><table class="code-table"><thead><tr><th>Dòng máy</th><th>Linh kiện nghi vấn</th><th>Độ tin cậy</th></tr></thead><tbody><tr><td>iPhone 13 / 13 Pro / 13 Pro Max</td><td>Cáp cảm biến trước (proximity)</td><td>Cao</td></tr><tr><td>iPhone 13 mini</td><td>Cáp cảm biến trước (proximity)</td><td>Cao</td></tr></tbody></table></div><p>Giá trị trong log có thể là tổng của nhiều bit. Ví dụ <code>0x300000</code> gồm <code>0x100000</code> và <code>0x200000</code>, và trên vài model tổ hợp này có nghĩa riêng.</p><h2>Kiểm tra gì trước</h2><h3>Cáp cảm biến trước (proximity)</h3><p>Cảm biến bắt buộc trên linh kiện này không phản hồi SMC, máy tự khởi động lại sau khoảng 3 phút.</p><ol><li>Kiểm tra cáp cảm biến trước (proximity) có rách, gập hay quên cắm sau khi thay màn hình.</li><li>Cắm lại socket cảm biến trước, kiểm tra ăn mòn.</li><li>Thử cụm cảm biến trước đã biết tốt.</li></ol><h2>Nguồn đối chiếu</h2><ul><li><a href="https://checkpanicfull.com" rel="noopener">checkpanicfull.com</a></li><li><a href="https://www.ifixit.com/Wiki/iPhone_Kernel_Panics" rel="noopener">iFixit Wiki: iPhone Kernel Panics</a></li><li>iPad Rehab: Troubleshooting iPhone Reboot Problems</li></ul><h2>Mã khác</h2><ul class="code-links"><li><a href="0x800.html"><code>0x800</code></a></li><li><a href="0x80000.html"><code>0x80000</code></a></li><li><a href="0x100000.html"><code>0x100000</code></a></li><li><a href="0x200000.html"><code>0x200000</code></a></li><li><a href="0x400000.html"><code>0x400000</code></a></li><li><a href="prs0.html"><code>prs0</code></a></li><li><a href="mic1.html"><code>mic1</code></a></li><li><a href="tg0b.html"><code>tg0b</code></a></li><li><a href="thermalmonitord.html"><code>thermalmonitord</code></a></li></ul>
+    <p class="code-note">Đây là gợi ý để kiểm tra, không phải kết luận. Hãy đo hoặc thử linh kiện tốt trước khi thay, và chỉ sửa main khi đã loại trừ các cáp ngoại vi.</p>
+    <div class="code-cta">
+      <h2>Có file panic-full trong tay?</h2>
+      <p>SoiPanic đọc cả log, nhận model và giải mã theo đúng dòng máy, chạy ngay trên iPhone. Miễn phí 3 lượt phân tích mỗi ngày.</p>
+      <a class="store-link" href="https://apps.apple.com/app/id6824146332">Tải SoiPanic miễn phí trên App Store</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p>© 2026 SoiPanic</p>
+      <nav>
+        <a href="../index.html">Trang chủ</a>
+        <a href="../support.html">Hỗ trợ</a>
+        <a href="../privacy.html">Quyền riêng tư</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

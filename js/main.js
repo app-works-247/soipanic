@@ -3,184 +3,35 @@
   'use strict';
 
   // ---------- demo samples ----------
+  // Same logs as the samples bundled in the app. Results come from js/demo-data.js (tools/build_site.py).
   const SAMPLES = {
     sample1: {
-      file: 'panic-full-2026-10-18-101523.ips',
-      match: /i2c3|\bsdb\b/i,
-      nets: ['I2C3_SDA', 'I2C3_SCL', 'J6400'],
-      text: `{"bug_type":"210","timestamp":"2026-10-18 10:15:23.00 +0700","os_version":"iPhone OS 17.5.1 (21F90)"}
-{
-  "build" : "iPhone OS 17.5.1 (21F90)",
-  "product" : "iPhone12,1",
-  "socId" : "0x8030",
-  "panicString" : "panic(cpu 1 caller 0xfffffff01bb05dc8): \\"i2c3::_checkWlanStatus SDB wlan pwr on fail, timeout waiting for bus ready\\"\\nDebugger message: panic\\nMemory ID: 0x6\\nOS version: 21F90",
-  "panicFlags" : "0x802"
-}`,
-      result: {
-        vi: {
-          suspect: 'Cáp sạc, NTC nhiệt độ và bus I2C3',
-          model: 'iPhone 11 (iPhone12,1)',
-          tag: 'Đã kiểm chứng',
-          reason: 'Bus I2C3 bị treo vì thiết bị SDB không phản hồi sau khi cấp nguồn.',
-          steps: [
-            'Tách cụm cáp sạc và mic đáy, khởi động lại để thử.',
-            'Đo trở kháng đường I2C3_SDA và I2C3_SCL tại socket J6400.',
-            'Kiểm tra NTC nhiệt độ trên cáp trước khi can thiệp IC sạc hay main.'
-          ]
-        },
-        en: {
-          suspect: 'Charging flex, NTC thermistor and I2C3 bus',
-          model: 'iPhone 11 (iPhone12,1)',
-          tag: 'Verified',
-          reason: 'The I2C3 bus hung because the SDB peripheral did not respond after power-on.',
-          steps: [
-            'Disconnect the charging port flex and bottom mic, then reboot to test.',
-            'Measure resistance on I2C3_SDA and I2C3_SCL at socket J6400.',
-            'Check the NTC thermistor on the flex before working on the charging IC or board.'
-          ]
-        },
-        ja: {
-          suspect: 'ドックコネクタ、NTCサーミスタ、I2C3バス',
-          model: 'iPhone 11 (iPhone12,1)',
-          tag: '検証済み',
-          reason: '電源投入後にSDBペリフェラルが応答せず、I2C3バスがハングしました。',
-          steps: [
-            'ドックフレックスと下部マイクを外して再起動し、症状を確認。',
-            'ソケットJ6400でI2C3_SDAとI2C3_SCLの抵抗値を測定。',
-            '充電ICや基板に手を入れる前に、フレックス上のNTCサーミスタを確認。'
-          ]
-        },
-        ko: {
-          suspect: '충전 독 플렉스, NTC 온도 센서, I2C3 버스',
-          model: 'iPhone 11 (iPhone12,1)',
-          tag: '검증됨',
-          reason: '전원 인가 후 SDB 장치가 응답하지 않아 I2C3 버스가 멈췄습니다.',
-          steps: [
-            '충전 독 플렉스와 하단 마이크를 분리하고 재부팅해 확인합니다.',
-            '소켓 J6400에서 I2C3_SDA, I2C3_SCL 라인 저항을 측정합니다.',
-            '충전 IC나 보드 작업 전에 플렉스의 NTC 온도 센서를 점검합니다.'
-          ]
-        }
-      }
+      file: 'panic-full-2026-11-20-091402.ips',
+      product: 'iPhone15,2',
+      model: 'iPhone 14 Pro (iPhone15,2)',
+      match: /S\.sensor array.*\b0x80000\b/,
+      nets: ["S.sensor array", "0x80000"],
+      text: String.raw`{"bug_type":"210","timestamp":"2026-11-20 09:14:02.00 +0700","os_version":"iPhone OS 18.6.2 (22G100)","roots_installed":0,"incident_id":"5C1D2E3F-1111-4A2B-9C3D-000000000001"}
+{"build":"iPhone OS 18.6.2 (22G100)","product":"iPhone15,2","kernel":"Darwin Kernel Version 24.6.0","incident":"5C1D2E3F-1111-4A2B-9C3D-000000000001","crashReporterKey":"redacted","date":"2026-11-20 09:14:01.52 +0700","panicString":"panic(cpu 0 caller 0xfffffff02a1b2c3d): SMC PANIC - ASSERTION FAILED: target/d73/target.cpp:265: 0, SMC BSC failure, spreadsheet ver(*10) 130\nS.sensor array 0 - 4 is 0x0, 0x80000, 0x0, 0x0, 0x0\nF.sensor array 0 is 0x0\n- Misc(2) OUTBOX1 not ready\nRTKit: RTKit-2876.120.4.release - Client: iphone15,2:release\nDebugger message: panic\nOS release type: User\nOS version: 22G100\n"}`
     },
-
     sample2: {
-      file: 'panic-full-2026-10-18-112045.ips',
-      match: /prs0|thermal monitor/i,
-      nets: ['I2C_BARO_SDA', 'I2C_BARO_SCL', 'PP1V8_VA'],
-      text: `{"bug_type":"210","timestamp":"2026-10-18 11:20:45.00 +0700","os_version":"iPhone OS 17.4 (21E219)"}
-{
-  "build" : "iPhone OS 17.4 (21E219)",
-  "product" : "iPhone14,5",
-  "panicString" : "panic(cpu 0 caller 0xfffffff01c900e10): \\"Thermal monitor: sensor prs0 failed to report temperature within expected interval\\"",
-  "panicFlags" : "0x802"
-}`,
-      result: {
-        vi: {
-          suspect: 'Cảm biến áp suất PRS0 trên cụm loa trong',
-          model: 'iPhone 13 (iPhone14,5)',
-          tag: 'Đã kiểm chứng',
-          reason: 'PRS0 không gửi nhiệt độ về bộ giám sát nhiệt đúng hạn, nên máy tự khởi động lại sau khoảng 3 phút.',
-          steps: [
-            'Tháo cụm loa trong (Face ID, cảm biến tiệm cận, loa thoại) và xem máy còn sập sau 3 phút không.',
-            'Đo đường áp 1V8 cấp cho cảm biến áp suất.',
-            'Thay thử cụm cáp loa trong khác.'
-          ]
-        },
-        en: {
-          suspect: 'PRS0 pressure sensor on the earpiece flex',
-          model: 'iPhone 13 (iPhone14,5)',
-          tag: 'Verified',
-          reason: 'PRS0 stopped reporting temperature to the thermal monitor in time, so the phone restarts after about three minutes.',
-          steps: [
-            'Disconnect the earpiece assembly (Face ID, proximity, earpiece speaker) and see whether the 3-minute restart stops.',
-            'Measure the 1.8 V rail feeding the pressure sensor.',
-            'Try a known-good earpiece flex.'
-          ]
-        },
-        ja: {
-          suspect: 'イヤースピーカー側フレックスの気圧センサーPRS0',
-          model: 'iPhone 13 (iPhone14,5)',
-          tag: '検証済み',
-          reason: 'PRS0がサーマルモニターへ時間内に温度を報告せず、約3分ごとに再起動します。',
-          steps: [
-            'イヤースピーカー周りのアセンブリ（Face ID・近接センサー・受話スピーカー）を外し、3分再起動が止まるか確認。',
-            '気圧センサーへの1.8V電源ラインを測定。',
-            '正常なイヤースピーカーフレックスに交換して確認。'
-          ]
-        },
-        ko: {
-          suspect: '수화부 플렉스의 기압 센서 PRS0',
-          model: 'iPhone 13 (iPhone14,5)',
-          tag: '검증됨',
-          reason: 'PRS0이 서멀 모니터에 제때 온도를 보고하지 않아 약 3분마다 재시동됩니다.',
-          steps: [
-            '수화부 어셈블리(Face ID, 근접 센서, 수화 스피커)를 분리하고 3분 재시동이 멈추는지 봅니다.',
-            '기압 센서에 공급되는 1.8V 라인을 측정합니다.',
-            '정상 수화부 플렉스로 교체해 확인합니다.'
-          ]
-        }
-      }
+      file: 'panic-full-2026-11-21-164055.ips',
+      product: 'iPhone16,1',
+      model: 'iPhone 15 Pro (iPhone16,1)',
+      match: /S\.sensor array.*\b0x400000\b/,
+      nets: ["S.sensor array", "0x400000"],
+      text: String.raw`{"bug_type":"210","timestamp":"2026-11-21 16:40:55.00 +0700","os_version":"iPhone OS 26.1 (23B85)","roots_installed":0,"incident_id":"5C1D2E3F-2222-4A2B-9C3D-000000000002"}
+{"build":"iPhone OS 26.1 (23B85)","product":"iPhone16,1","kernel":"Darwin Kernel Version 25.1.0","incident":"5C1D2E3F-2222-4A2B-9C3D-000000000002","date":"2026-11-21 16:40:54.10 +0700","panicString":"panic(cpu 3 caller 0xfffffff0284d5e6f): SMC PANIC - ASSERTION FAILED: target/d83/target.cpp:266: 0, SMC BSC failure, spreadsheet ver(*10) 60\nS.sensor array 0 - 4 is 0x0, 0x400000, 0x0, 0x0, 0x0\nF.sensor array 0 is 0x0\nRTKit: RTKit-3184.40.11.release - Client: iphone16,1:release\nDebugger message: panic\nOS version: 23B85\n"}`
     },
-
     sample3: {
-      file: 'panic-full-2026-10-18-140211.ips',
-      match: /spi0|compass|accel/i,
-      nets: ['SPI0_MOSI', 'SPI0_MISO', 'SPI0_CLK', 'SPI0_CS'],
-      text: `{"bug_type":"210","timestamp":"2026-10-18 14:02:11.00 +0700","os_version":"iPhone OS 17.6 (21G79)"}
-{
-  "build" : "iPhone OS 17.6 (21G79)",
-  "product" : "iPhone15,2",
-  "panicString" : "panic(cpu 2 caller 0xfffffff020a112bc): \\"spi0::sensor_comm_timeout compass/accel device id mismatch\\"",
-  "panicFlags" : "0x802"
-}`,
-      result: {
-        vi: {
-          suspect: 'IC la bàn / gia tốc kế trên bus SPI0',
-          model: 'iPhone 14 Pro (iPhone15,2)',
-          tag: 'Độ tin cậy cao',
-          reason: 'Giao tiếp SPI0 với cảm biến chuyển động bị ngắt và đọc sai Device ID, thường do thiếu áp hoặc hở chân.',
-          steps: [
-            'Hỏi khách máy có bị rơi không; va đập dễ làm hở chân IC la bàn, gia tốc.',
-            'Đo trở kháng các đường SPI0_MOSI, MISO, CLK và CS.',
-            'Làm lại chân hoặc thay IC cảm biến chuyển động.'
-          ]
-        },
-        en: {
-          suspect: 'Compass / accelerometer IC on the SPI0 bus',
-          model: 'iPhone 14 Pro (iPhone15,2)',
-          tag: 'High confidence',
-          reason: 'SPI0 communication with the motion sensor timed out and returned the wrong device ID, usually a missing rail or a cracked joint.',
-          steps: [
-            'Ask whether the phone was dropped; impacts often crack the joints under the compass or accelerometer.',
-            'Measure resistance on SPI0_MOSI, MISO, CLK and CS.',
-            'Reball or replace the motion sensor IC.'
-          ]
-        },
-        ja: {
-          suspect: 'SPI0バス上のコンパス／加速度センサーIC',
-          model: 'iPhone 14 Pro (iPhone15,2)',
-          tag: '信頼度：高',
-          reason: 'モーションセンサーとのSPI0通信がタイムアウトし、デバイスIDが一致しません。電源不足かハンダクラックが一般的な原因です。',
-          steps: [
-            '落下歴を確認。衝撃でコンパスや加速度センサーのハンダが割れることがあります。',
-            'SPI0_MOSI、MISO、CLK、CSの抵抗値を測定。',
-            'モーションセンサーICをリボールまたは交換。'
-          ]
-        },
-        ko: {
-          suspect: 'SPI0 버스의 나침반 / 가속도 센서 IC',
-          model: 'iPhone 14 Pro (iPhone15,2)',
-          tag: '신뢰도 높음',
-          reason: '모션 센서와의 SPI0 통신이 시간 초과되고 Device ID가 맞지 않습니다. 보통 전원 누락이나 냉납이 원인입니다.',
-          steps: [
-            '낙하 이력을 확인합니다. 충격으로 나침반·가속도 센서 납땜이 깨지기 쉽습니다.',
-            'SPI0_MOSI, MISO, CLK, CS 라인 저항을 측정합니다.',
-            '모션 센서 IC를 리볼링하거나 교체합니다.'
-          ]
-        }
-      }
-    }
+      file: 'panic-full-2026-11-22-110231.ips',
+      product: 'iPhone12,1',
+      model: 'iPhone 11 (iPhone12,1)',
+      match: /Missing sensor.*prs0/i,
+      nets: ["Missing sensor(s)", "prs0"],
+      text: String.raw`{"bug_type":"210","timestamp":"2026-11-22 11:02:31.00 +0700","os_version":"iPhone OS 18.7 (22H20)","incident_id":"5C1D2E3F-3333-4A2B-9C3D-000000000003"}
+{"build":"iPhone OS 18.7 (22H20)","product":"iPhone12,1","kernel":"Darwin Kernel Version 24.6.0","incident":"5C1D2E3F-3333-4A2B-9C3D-000000000003","date":"2026-11-22 11:02:30.77 +0700","panicString":"panic(cpu 1 caller 0xfffffff0193a4b5c): userspace watchdog timeout: no successful checkins from thermalmonitord in 180 seconds\nservice: thermalmonitord, total successful checkins since load (1260 seconds ago): 108, last successful checkin: 180 seconds ago\nservice: logd, total successful checkins since load (1260 seconds ago): 127, last successful checkin: 0 seconds ago\nMissing sensor(s): prs0 \nDebugger message: panic\nOS version: 22H20\n"}`
+    },
   };
 
   // ---------- page text ----------
@@ -191,14 +42,14 @@
       hero_title: 'Dán log panic-full, xem linh kiện nào cần kiểm tra trước.',
       hero_sub: 'SoiPanic đọc nhật ký sập nguồn của iPhone, chỉ ra dòng gây lỗi, khoanh vùng cáp hoặc IC nghi vấn và gợi ý thứ tự kiểm tra, từ tháo cáp tới đo trở kháng, trước khi phải đụng vào main.',
       store_small: 'Tải về trên',
-      hero_fine: 'Cho iPhone 11 đến iPhone 16 Pro Max. Phân tích chạy ngay trên máy, không cần mạng.',
+      hero_fine: 'Tải miễn phí, 3 lượt phân tích mỗi ngày. Nhận diện iPhone 7 đến iPhone 17 Pro. Phân tích chạy ngay trên máy, không cần mạng.',
       demo_tab_paste: 'Dán log của bạn',
       demo_input_label: 'Nội dung log panic-full',
       demo_placeholder: 'Dán toàn bộ nội dung tệp panic-full (.ips) vào đây',
       demo_analyze: 'Phân tích',
       demo_edit: 'Sửa log',
       demo_your_log: 'log-cua-ban.ips',
-      demo_foot: 'Bản demo trên web chỉ nhận ra ba mẫu lỗi này. Ứng dụng có bộ luật cho từng dòng máy, chip A13 đến A18.',
+      demo_foot: 'Bản demo trên web chỉ nhận ra ba mẫu này. Ứng dụng giải mã theo từng dòng máy và ghi rõ độ tin cậy.',
       diag_src: 'Căn cứ: <b>dòng {n}</b> trong log',
       diag_steps: 'Kiểm tra theo thứ tự',
       diag_none: 'Bản demo trên web không nhận ra lỗi trong log này. Nó chỉ biết ba mẫu ở trên; ứng dụng có bộ luật đầy đủ.',
@@ -214,7 +65,7 @@
       n2_t: 'Thông tin của khách được ẩn', n2_d: 'Serial, IMEI, UDID và ECID bị xóa khỏi log trước khi hiển thị hay lưu lại.',
       n3_t: 'Giải thích bằng AI là tùy chọn', n3_d: 'Chỉ chạy khi bạn bấm hỏi và đồng ý. Khi đó dòng máy, mã lỗi và tối đa 300 ký tự log đã ẩn thông tin được gửi đi. Tắt hẳn được trong Cài đặt.',
       n4_t: 'Vẫn phải đo trước khi khò', n4_d: 'SoiPanic khoanh vùng dựa trên log. Hãy xác nhận bằng đồng hồ đo và kính hiển vi trước khi tháo IC.',
-      n5_t: 'Dòng máy hỗ trợ', n5_d: 'iPhone 11 đến iPhone 16 Pro Max, chip A13 Bionic đến A18 Pro.',
+      n5_t: 'Dòng máy hỗ trợ', n5_d: 'iPhone 7 đến iPhone 17 Pro và iPhone Air. Dữ liệu cho dòng 17 và Air còn ít, ứng dụng luôn ghi rõ độ tin cậy.',
       n6_t: 'Bốn ngôn ngữ', n6_d: 'Tiếng Việt, English, 日本語 và 한국어. Tên tín hiệu và mã lỗi giữ nguyên như trên sơ đồ.',
       log_title: 'Lấy tệp panic-full trên máy khách',
       log_intro: 'Mỗi lần iPhone tự khởi động lại vì lỗi phần cứng, iOS ghi lại một tệp panic-full. Đây là cách tìm nó.',
@@ -225,7 +76,13 @@
       log_s5: 'Bấm Chia sẻ để gửi tệp qua AirDrop hoặc Zalo, hoặc sao chép toàn bộ nội dung.',
       log_s6: 'Mở tệp bằng SoiPanic, hoặc dán nội dung vào màn hình Soi log.',
       close_text: 'Có trên App Store cho iPhone và iPad.',
-      foot_support: 'Hỗ trợ', foot_privacy: 'Quyền riêng tư'
+      foot_support: 'Hỗ trợ', foot_privacy: 'Quyền riêng tư',
+      n7_t: 'Miễn phí, Pro trả một lần',
+      n7_d: 'Mỗi ngày có 3 lượt phân tích và 1 lượt giải thích AI. Tra mã và tra linh kiện không giới hạn. SoiPanic Pro bỏ giới hạn, thêm báo cáo kỹ thuật, không thuê bao.',
+      nav_codes: 'Tra mã',
+      codes_title: 'Tra mã panic thường gặp',
+      codes_intro: 'Cùng một mã có thể là linh kiện khác nhau tuỳ dòng máy. Xem bảng theo từng model, không cần cài ứng dụng.',
+      codes_all: 'Xem tất cả mã'
     },
     en: {
       skip: 'Skip to content',
@@ -233,14 +90,14 @@
       hero_title: 'Paste a panic-full log. See which part to check first.',
       hero_sub: 'SoiPanic reads an iPhone crash log, points to the line that caused the panic, narrows it down to the flex cable or IC most likely at fault, and gives you an order of checks, from unplugging a cable to measuring resistance, before you touch the board.',
       store_small: 'Download on the',
-      hero_fine: 'For iPhone 11 through iPhone 16 Pro Max. Analysis runs on the device, no internet needed.',
+      hero_fine: 'Free to download, with 3 analyses a day. Recognizes iPhone 7 through iPhone 17 Pro. Analysis runs on the device, no internet needed.',
       demo_tab_paste: 'Paste your own log',
       demo_input_label: 'panic-full log contents',
       demo_placeholder: 'Paste the full contents of a panic-full (.ips) file here',
       demo_analyze: 'Analyze',
       demo_edit: 'Edit log',
       demo_your_log: 'your-log.ips',
-      demo_foot: 'This web demo only recognizes these three faults. The app has rules for every model from A13 to A18.',
+      demo_foot: 'This web demo only recognizes these three samples. The app decodes logs per model and shows how confident it is.',
       diag_src: 'Based on <b>line {n}</b> of the log',
       diag_steps: 'Check in this order',
       diag_none: 'The web demo doesn’t recognize the fault in this log. It only knows the three samples above; the app has the full rule set.',
@@ -256,7 +113,7 @@
       n2_t: 'Customer details are hidden', n2_d: 'Serial, IMEI, UDID and ECID are stripped from the log before it is shown or saved.',
       n3_t: 'AI explanations are optional', n3_d: 'They only run when you ask and agree. The model, error code and up to 300 characters of the redacted log are sent. You can turn it off in Settings.',
       n4_t: 'Still measure before you heat', n4_d: 'SoiPanic narrows things down from the log. Confirm with a multimeter and microscope before removing any IC.',
-      n5_t: 'Supported models', n5_d: 'iPhone 11 through iPhone 16 Pro Max, A13 Bionic to A18 Pro.',
+      n5_t: 'Supported models', n5_d: 'iPhone 7 through iPhone 17 Pro and iPhone Air. Data for the 17 series and Air is still thin, and the app always shows its confidence.',
       n6_t: 'Four languages', n6_d: 'Tiếng Việt, English, 日本語 and 한국어. Signal names and error codes stay as they appear on the schematic.',
       log_title: 'Getting panic-full off a customer’s phone',
       log_intro: 'Every time an iPhone restarts because of a hardware fault, iOS writes a panic-full file. Here is where to find it.',
@@ -267,7 +124,13 @@
       log_s5: 'Use Share to send it over AirDrop or a messaging app, or copy the full text.',
       log_s6: 'Open the file with SoiPanic, or paste the text into the Read log screen.',
       close_text: 'On the App Store for iPhone and iPad.',
-      foot_support: 'Support', foot_privacy: 'Privacy'
+      foot_support: 'Support', foot_privacy: 'Privacy',
+      n7_t: 'Free, with a one-time Pro unlock',
+      n7_d: '3 analyses and 1 AI explanation a day. Code and part lookups are unlimited. SoiPanic Pro removes the limits and adds technical reports, with no subscription.',
+      nav_codes: 'Codes',
+      codes_title: 'Common panic codes',
+      codes_intro: 'The same code can mean a different part on each model. See the table per model, no app needed.',
+      codes_all: 'See all codes'
     },
     ja: {
       skip: '本文へスキップ',
@@ -275,14 +138,14 @@
       hero_title: 'panic-fullログを貼るだけで、先に点検すべき部品がわかる。',
       hero_sub: 'SoiPanicはiPhoneのクラッシュログを読み、パニックの原因となった行を示し、疑わしいフレックスケーブルやICを絞り込みます。ケーブルの取り外しから抵抗値の測定まで、基板に手を入れる前の点検順も提示します。',
       store_small: 'ダウンロード',
-      hero_fine: 'iPhone 11〜iPhone 16 Pro Maxに対応。解析は端末内で行い、ネット接続は不要です。',
+      hero_fine: '無料ダウンロード、解析は1日3回まで無料。iPhone 7〜iPhone 17 Proを判別します。解析は端末内で行い、ネット接続は不要です。',
       demo_tab_paste: '自分のログを貼る',
       demo_input_label: 'panic-fullログの内容',
       demo_placeholder: 'panic-full（.ips）ファイルの内容をすべてここに貼り付けてください',
       demo_analyze: '解析する',
       demo_edit: 'ログを編集',
       demo_your_log: 'your-log.ips',
-      demo_foot: 'このWebデモが認識できるのは上の3例だけです。アプリにはA13〜A18の全機種向けルールが入っています。',
+      demo_foot: 'このWebデモが認識できるのは上の3例だけです。アプリは機種ごとに解読し、信頼度を表示します。',
       diag_src: 'ログの<b>{n}行目</b>に基づく',
       diag_steps: '点検の順番',
       diag_none: 'このWebデモでは、このログの障害を認識できませんでした。認識できるのは上の3例だけで、アプリには完全なルールが入っています。',
@@ -298,7 +161,7 @@
       n2_t: 'お客様の情報は隠されます', n2_d: 'シリアル番号、IMEI、UDID、ECIDは表示・保存の前にログから削除されます。',
       n3_t: 'AIによる解説は任意', n3_d: '依頼して同意したときだけ動作し、機種、エラーコード、匿名化済みログ最大300文字が送信されます。設定でオフにできます。',
       n4_t: '加熱の前に必ず測定を', n4_d: 'SoiPanicはログから範囲を絞り込むツールです。ICを外す前にテスターと顕微鏡で確認してください。',
-      n5_t: '対応機種', n5_d: 'iPhone 11〜iPhone 16 Pro Max（A13 Bionic〜A18 Pro）。',
+      n5_t: '対応機種', n5_d: 'iPhone 7〜iPhone 17 Pro、iPhone Air。17シリーズとAirのデータはまだ少なく、信頼度を必ず表示します。',
       n6_t: '4つの言語', n6_d: 'Tiếng Việt、English、日本語、한국어。信号名とエラーコードは回路図の表記のままです。',
       log_title: 'お客様の端末からpanic-fullを取り出す',
       log_intro: 'iPhoneがハードウェア障害で再起動するたびに、iOSはpanic-fullファイルを記録します。場所は次のとおりです。',
@@ -309,7 +172,13 @@
       log_s5: '共有からAirDropやメッセージアプリで送るか、テキストをすべてコピー。',
       log_s6: 'SoiPanicでファイルを開くか、ログ解析画面に貼り付け。',
       close_text: 'iPhoneとiPad向けにApp Storeで配信中。',
-      foot_support: 'サポート', foot_privacy: 'プライバシー'
+      foot_support: 'サポート', foot_privacy: 'プライバシー',
+      n7_t: '無料、Proは買い切り',
+      n7_d: '1日に解析3回、AI解説1回。コードと部品の検索は無制限です。SoiPanic Proは制限を外し、技術レポートを追加します。サブスクではありません。',
+      nav_codes: 'コード検索',
+      codes_title: 'よくあるパニックコード',
+      codes_intro: '同じコードでも機種によって部品が異なります。機種別の表をアプリなしで確認できます（英語）。',
+      codes_all: 'すべてのコード'
     },
     ko: {
       skip: '본문으로 건너뛰기',
@@ -317,14 +186,14 @@
       hero_title: 'panic-full 로그를 붙여 넣으면, 먼저 점검할 부품이 보입니다.',
       hero_sub: 'SoiPanic은 iPhone 크래시 로그를 읽어 패닉을 일으킨 줄을 짚어 주고, 의심되는 플렉스 케이블이나 IC를 좁혀 줍니다. 케이블 분리부터 저항 측정까지, 보드를 건드리기 전에 확인할 순서도 알려 줍니다.',
       store_small: '다운로드',
-      hero_fine: 'iPhone 11부터 iPhone 16 Pro Max까지 지원. 분석은 기기 안에서 이루어지며 인터넷이 필요 없습니다.',
+      hero_fine: '무료 다운로드, 하루 3회 무료 분석. iPhone 7부터 iPhone 17 Pro까지 인식합니다. 분석은 기기 안에서 이루어지며 인터넷이 필요 없습니다.',
       demo_tab_paste: '내 로그 붙여 넣기',
       demo_input_label: 'panic-full 로그 내용',
       demo_placeholder: 'panic-full(.ips) 파일 내용을 전부 여기에 붙여 넣으세요',
       demo_analyze: '분석',
       demo_edit: '로그 수정',
       demo_your_log: 'your-log.ips',
-      demo_foot: '웹 데모는 위의 세 가지 고장만 인식합니다. 앱에는 A13부터 A18까지 모든 기종의 규칙이 들어 있습니다.',
+      demo_foot: '웹 데모는 위의 세 가지 샘플만 인식합니다. 앱은 기종별로 해석하고 신뢰도를 표시합니다.',
       diag_src: '로그 <b>{n}번째 줄</b> 기준',
       diag_steps: '점검 순서',
       diag_none: '웹 데모가 이 로그의 고장을 인식하지 못했습니다. 위의 세 가지 샘플만 알고 있으며, 앱에는 전체 규칙이 들어 있습니다.',
@@ -340,7 +209,7 @@
       n2_t: '고객 정보는 가려집니다', n2_d: '일련번호, IMEI, UDID, ECID는 표시하거나 저장하기 전에 로그에서 지워집니다.',
       n3_t: 'AI 설명은 선택 사항', n3_d: '요청하고 동의했을 때만 작동하며, 기종, 오류 코드, 익명 처리된 로그 최대 300자가 전송됩니다. 설정에서 끌 수 있습니다.',
       n4_t: '인두 대기 전에 반드시 측정', n4_d: 'SoiPanic은 로그로 범위를 좁혀 줄 뿐입니다. IC를 떼기 전에 테스터와 현미경으로 확인하세요.',
-      n5_t: '지원 기종', n5_d: 'iPhone 11 ~ iPhone 16 Pro Max (A13 Bionic ~ A18 Pro).',
+      n5_t: '지원 기종', n5_d: 'iPhone 7 ~ iPhone 17 Pro, iPhone Air. 17 시리즈와 Air 데이터는 아직 적으며, 앱은 신뢰도를 항상 표시합니다.',
       n6_t: '4개 언어', n6_d: 'Tiếng Việt, English, 日本語, 한국어. 신호 이름과 오류 코드는 회로도 표기 그대로입니다.',
       log_title: '고객 기기에서 panic-full 파일 꺼내기',
       log_intro: 'iPhone이 하드웨어 문제로 재시동될 때마다 iOS는 panic-full 파일을 남깁니다. 찾는 방법은 다음과 같습니다.',
@@ -351,7 +220,13 @@
       log_s5: '공유 버튼으로 AirDrop이나 메신저로 보내거나, 내용을 전부 복사합니다.',
       log_s6: 'SoiPanic으로 파일을 열거나, 로그 분석 화면에 붙여 넣습니다.',
       close_text: 'iPhone과 iPad용으로 App Store에 있습니다.',
-      foot_support: '지원', foot_privacy: '개인정보 처리방침'
+      foot_support: '지원', foot_privacy: '개인정보 처리방침',
+      n7_t: '무료, Pro는 한 번만 결제',
+      n7_d: '하루 분석 3회, AI 설명 1회. 코드와 부품 조회는 무제한입니다. SoiPanic Pro는 제한을 없애고 기술 보고서를 추가하며 구독이 아닙니다.',
+      nav_codes: '코드 조회',
+      codes_title: '자주 나오는 패닉 코드',
+      codes_intro: '같은 코드라도 기종마다 부품이 다를 수 있습니다. 기종별 표를 앱 없이 볼 수 있습니다(영어).',
+      codes_all: '모든 코드 보기'
     }
   };
 
@@ -397,6 +272,10 @@
     document.querySelectorAll('img[data-shot]').forEach((img, i) => {
       img.src = `assets/web/app-${lang}-${img.dataset.shot}.jpg`;
       img.alt = t[`shot${i + 1}_t`] || '';
+    });
+    // Code pages exist in Vietnamese and English
+    document.querySelectorAll('[data-code]').forEach((a) => {
+      a.href = `${lang === 'vi' ? 'ma-loi' : 'codes'}/${a.dataset.code}`;
     });
     const sel = $('langSelect');
     if (sel) sel.value = lang;
@@ -477,7 +356,8 @@
 
     const text = current === 'custom' ? customText : SAMPLES[current].text;
     const key = current === 'custom' ? detect(text) : current;
-    const lines = text.split(/\r?\n/);
+    // panicString keeps its line breaks as a literal \n, so split on both
+    const lines = text.split(/\r?\n|\\n/);
     const faultIdx = key ? lines.findIndex((l) => SAMPLES[key].match.test(l)) : -1;
 
     $('logFile').textContent = current === 'custom' ? t.demo_your_log : SAMPLES[current].file;
@@ -498,17 +378,17 @@
       return;
     }
 
-    const r = SAMPLES[key].result[lang];
+    const r = window.SOIPANIC_DEMO[key][lang];
     const nets = SAMPLES[key].nets.map((n) => `<span>${n}</span>`).join('');
-    const steps = r.steps.map((s) => `<li>${s}</li>`).join('');
+    const steps = r.checks.map((s) => `<li>${s}</li>`).join('');
     const src = faultIdx >= 0 ? `<p class="diag-src">${t.diag_src.replace('{n}', faultIdx + 1)}</p>` : '';
 
     diag.innerHTML = `
       ${src}
       <div>
         <h3>${r.suspect}</h3>
-        <p class="diag-model">${r.model}</p>
-        <span class="diag-tag">${r.tag}</span>
+        <p class="diag-model">${SAMPLES[key].model}</p>
+        <span class="diag-tag">${r.confidence}</span>
       </div>
       <p class="diag-reason">${r.reason}</p>
       <div class="nets">${nets}</div>
@@ -525,7 +405,8 @@
   }
 
   function detect(text) {
-    return Object.keys(SAMPLES).find((k) => SAMPLES[k].match.test(text)) || null;
+    // The same code means different parts on different models, so the model has to match too
+    return Object.keys(SAMPLES).find((k) => text.includes(`"${SAMPLES[k].product}"`) && SAMPLES[k].match.test(text)) || null;
   }
 
   // ---------- mobile nav ----------

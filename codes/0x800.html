@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone panic code 0x800: which part to check | SoiPanic</title>
+  <meta name="description" content="SMC sensor array 0x800 points to different parts on different iPhones. Lookup by model with confidence levels and safe checks.">
+  <meta name="apple-itunes-app" content="app-id=6824146332">
+  <link rel="canonical" href="https://app-works-247.github.io/soipanic/codes/0x800.html">
+  <link rel="alternate" hreflang="vi" href="https://app-works-247.github.io/soipanic/ma-loi/0x800.html">
+  <link rel="alternate" hreflang="en" href="https://app-works-247.github.io/soipanic/codes/0x800.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://app-works-247.github.io/soipanic/codes/0x800.html">
+  <meta property="og:title" content="iPhone panic code 0x800: which part to check">
+  <meta property="og:description" content="SMC sensor array 0x800 points to different parts on different iPhones. Lookup by model with confidence levels and safe checks.">
+  <meta property="og:image" content="https://app-works-247.github.io/soipanic/assets/app_icon.png">
+  <meta name="theme-color" content="#EEF1F1">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/web/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand">
+        <img src="../assets/web/icon-128.png" alt="" width="32" height="32">
+        <span>SoiPanic</span>
+      </a>
+      <nav class="code-nav">
+        <a href="./">Panic codes</a>
+        <a href="../ma-loi/0x800.html" hreflang="vi">Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <h1>iPhone panic code 0x800: which part to check</h1>
+<p><code>0x800</code> is a value from the <code>S.sensor array</code> line of an SMC PANIC. The same code can point to different parts on different models, so confirm the exact model before replacing anything.</p><h2>0x800 by model</h2><div class="table-scroll"><table class="code-table"><thead><tr><th>Model</th><th>Suspected part</th><th>Confidence</th></tr></thead><tbody><tr><td>iPhone 13 / 13 Pro / 13 Pro Max</td><td>Charge port flex</td><td>High</td></tr><tr><td>iPhone 13 mini</td><td>Charge port flex</td><td>High</td></tr></tbody></table></div><p>The value in a log can be several bits added together. For example <code>0x300000</code> contains <code>0x100000</code> and <code>0x200000</code>, and on some models that combination has its own meaning.</p><h2>What to check first</h2><h3>Charge port flex</h3><p>A mandatory sensor on this part stopped answering the SMC, so the phone restarts after about 3 minutes.</p><ol><li>Unplug the charge port flex and leave the phone running past 3 minutes: if the restarts stop, the flex is at fault.</li><li>Inspect the charge port socket on the board for bent pins, corrosion or debris.</li><li>Test with a known-good charge port flex for the same model.</li></ol><h2>References</h2><ul><li><a href="https://checkpanicfull.com" rel="noopener">checkpanicfull.com</a></li><li><a href="https://www.ifixit.com/Wiki/iPhone_Kernel_Panics" rel="noopener">iFixit Wiki: iPhone Kernel Panics</a></li><li>iPad Rehab: Troubleshooting iPhone Reboot Problems</li></ul><h2>Other codes</h2><ul class="code-links"><li><a href="0x1000.html"><code>0x1000</code></a></li><li><a href="0x80000.html"><code>0x80000</code></a></li><li><a href="0x100000.html"><code>0x100000</code></a></li><li><a href="0x200000.html"><code>0x200000</code></a></li><li><a href="0x400000.html"><code>0x400000</code></a></li><li><a href="prs0.html"><code>prs0</code></a></li><li><a href="mic1.html"><code>mic1</code></a></li><li><a href="tg0b.html"><code>tg0b</code></a></li><li><a href="thermalmonitord.html"><code>thermalmonitord</code></a></li></ul>
+    <p class="code-note">These are suggestions to check, not a conclusion. Measure or test with a known-good part before replacing anything, and leave board work until the peripheral flexes are ruled out.</p>
+    <div class="code-cta">
+      <h2>Have the panic-full file?</h2>
+      <p>SoiPanic reads the whole log, detects the model and decodes it for that exact iPhone, on the device. 3 free analyses a day.</p>
+      <a class="store-link" href="https://apps.apple.com/app/id6824146332">Get SoiPanic free on the App Store</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p>© 2026 SoiPanic</p>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../support.html">Support</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

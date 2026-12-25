@@ -8,6 +8,8 @@
   <meta name="description" content="SoiPanic đọc log panic-full của iPhone, chỉ ra dòng lỗi, khoanh vùng cáp hoặc IC nghi vấn và gợi ý thứ tự kiểm tra an toàn. Dành cho thợ sửa điện thoại.">
   <meta name="theme-color" content="#EEF1F1">
 
+  <link rel="canonical" href="https://app-works-247.github.io/soipanic/">
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://app-works-247.github.io/soipanic/">
   <meta property="og:title" content="SoiPanic – đọc log panic-full của iPhone">
@@ -36,6 +38,7 @@
         <a href="#demo" data-i18n="nav_demo">Dùng thử</a>
         <a href="#app" data-i18n="nav_app">Trong ứng dụng</a>
         <a href="#get-log" data-i18n="nav_log">Lấy log</a>
+        <a href="#codes" data-i18n="nav_codes">Tra mã</a>
         <a href="support.html" data-i18n="nav_support">Hỗ trợ</a>
       </nav>
 
@@ -67,7 +70,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.65-.82 1.1-1.95.97-3.08-1 .04-2.17.67-2.82 1.44-.58.67-1.08 1.83-.95 2.94 1.12.09 2.22-.57 2.8-1.3"/></svg>
             <span><small data-i18n="store_small">Tải trên</small> App Store</span>
           </a>
-          <p class="fine" data-i18n="hero_fine">Cho iPhone 11 đến iPhone 16 Pro Max. Phân tích chạy ngay trên máy, không cần mạng.</p>
+          <p class="fine" data-i18n="hero_fine">Tải miễn phí, 3 lượt phân tích mỗi ngày. Nhận diện iPhone 7 đến iPhone 17 Pro. Phân tích chạy ngay trên máy, không cần mạng.</p>
         </div>
       </div>
 
@@ -75,16 +78,16 @@
       <div class="wrap" id="demo">
         <div class="bench">
           <div class="bench-tabs" role="tablist" aria-label="Log mẫu">
-            <button role="tab" aria-selected="true" data-sample="sample1">iPhone 11 <span>I2C3</span></button>
-            <button role="tab" aria-selected="false" data-sample="sample2">iPhone 13 <span>PRS0</span></button>
-            <button role="tab" aria-selected="false" data-sample="sample3">iPhone 14 Pro <span>SPI0</span></button>
+            <button role="tab" aria-selected="true" data-sample="sample1">iPhone 14 Pro <span>0x80000</span></button>
+            <button role="tab" aria-selected="false" data-sample="sample2">iPhone 15 Pro <span>0x400000</span></button>
+            <button role="tab" aria-selected="false" data-sample="sample3">iPhone 11 <span>prs0</span></button>
             <button role="tab" aria-selected="false" data-sample="custom" data-i18n="demo_tab_paste">Dán log của bạn</button>
           </div>
 
           <div class="bench-body">
             <div class="log-pane">
               <div class="log-head">
-                <span class="log-file" id="logFile">panic-full-2026-10-18-101523.ips</span>
+                <span class="log-file" id="logFile">panic-full-2026-11-20-091402.ips</span>
                 <button class="log-edit-btn" id="editBtn" hidden data-i18n="demo_edit">Sửa log</button>
               </div>
               <ol class="log-view" id="logView" aria-label="Nội dung log"></ol>
@@ -98,7 +101,7 @@
             <div class="diag-pane" id="diagPane" aria-live="polite"></div>
           </div>
 
-          <p class="bench-foot" data-i18n="demo_foot">Bản demo trên web chỉ nhận ra ba mẫu lỗi này. Ứng dụng có bộ luật cho từng dòng máy, chip A13 đến A18.</p>
+          <p class="bench-foot" data-i18n="demo_foot">Bản demo trên web chỉ nhận ra ba mẫu này. Ứng dụng giải mã theo từng dòng máy và ghi rõ độ tin cậy.</p>
         </div>
       </div>
     </section>
@@ -161,7 +164,11 @@
           </div>
           <div>
             <h3 data-i18n="n5_t">Dòng máy hỗ trợ</h3>
-            <p data-i18n="n5_d">iPhone 11 đến iPhone 16 Pro Max, chip A13 Bionic đến A18 Pro.</p>
+            <p data-i18n="n5_d">iPhone 7 đến iPhone 17 Pro và iPhone Air. Dữ liệu cho dòng 17 và Air còn ít, ứng dụng luôn ghi rõ độ tin cậy.</p>
+          </div>
+          <div>
+            <h3 data-i18n="n7_t">Miễn phí, Pro trả một lần</h3>
+            <p data-i18n="n7_d">Mỗi ngày có 3 lượt phân tích và 1 lượt giải thích AI. Tra mã và tra linh kiện không giới hạn. SoiPanic Pro bỏ giới hạn, thêm báo cáo kỹ thuật, không thuê bao.</p>
           </div>
           <div>
             <h3 data-i18n="n6_t">Bốn ngôn ngữ</h3>
@@ -188,6 +195,30 @@
       </div>
     </section>
 
+    <section class="section" id="codes">
+      <div class="wrap split">
+        <div>
+          <h2 data-i18n="codes_title">Tra mã panic thường gặp</h2>
+          <p data-i18n="codes_intro">Cùng một mã có thể là linh kiện khác nhau tuỳ dòng máy. Xem bảng theo từng model, không cần cài ứng dụng.</p>
+        </div>
+        <div>
+          <ul class="code-links">
+          <li><a data-code="0x800.html" href="ma-loi/0x800.html"><code>0x800</code></a></li>
+          <li><a data-code="0x1000.html" href="ma-loi/0x1000.html"><code>0x1000</code></a></li>
+          <li><a data-code="0x80000.html" href="ma-loi/0x80000.html"><code>0x80000</code></a></li>
+          <li><a data-code="0x100000.html" href="ma-loi/0x100000.html"><code>0x100000</code></a></li>
+          <li><a data-code="0x200000.html" href="ma-loi/0x200000.html"><code>0x200000</code></a></li>
+          <li><a data-code="0x400000.html" href="ma-loi/0x400000.html"><code>0x400000</code></a></li>
+          <li><a data-code="prs0.html" href="ma-loi/prs0.html"><code>prs0</code></a></li>
+          <li><a data-code="mic1.html" href="ma-loi/mic1.html"><code>mic1</code></a></li>
+          <li><a data-code="tg0b.html" href="ma-loi/tg0b.html"><code>tg0b</code></a></li>
+          <li><a data-code="thermalmonitord.html" href="ma-loi/thermalmonitord.html"><code>thermalmonitord</code></a></li>
+          </ul>
+          <a class="code-all" data-code="" href="ma-loi/" data-i18n="codes_all">Xem tất cả mã</a>
+        </div>
+      </div>
+    </section>
+
     <section class="closing">
       <div class="wrap closing-row">
         <img src="assets/web/icon-128.png" alt="" width="64" height="64">
@@ -211,6 +242,7 @@
     </div>
   </footer>
 
+  <script src="js/demo-data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

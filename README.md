@@ -19,6 +19,9 @@ index.html      trang chủ, có bản demo phân tích log chạy trên trình 
 support.html    cách lấy log, cách nhập log, liên hệ
 privacy.html    chính sách quyền riêng tư (vi, ja, ko, en)
 css/style.css   style dùng chung cho cả ba trang
+ma-loi/, codes/ trang tra mã (vi, en), tạo tự động
+js/demo-data.js kết quả demo, tạo tự động
+tools/          script tạo trang tra mã, demo và sitemap
 js/main.js      đổi ngôn ngữ, demo, menu trên điện thoại
 assets/
   web/          ảnh đã nén dùng trên website (icon, ảnh chụp app theo từng ngôn ngữ)
@@ -26,6 +29,14 @@ assets/
 ```
 
 Trang chủ hỗ trợ bốn ngôn ngữ. Nội dung tiếng Việt viết thẳng trong `index.html`; bản tiếng Anh, Nhật, Hàn nằm trong object `T` ở `js/main.js`. Khi sửa chữ trên trang, sửa cả hai chỗ.
+
+## Trang tra mã
+
+`ma-loi/`, `codes/`, `js/demo-data.js` và `sitemap.xml` lấy nội dung từ bộ rule của ứng dụng, không sửa tay. Sau mỗi lần cập nhật rule, chạy lại:
+
+```bash
+python3 tools/build_site.py ../soipanic/soipanic/Resources/initial_rules_bundle.json
+```
 
 ## Liên hệ
 
